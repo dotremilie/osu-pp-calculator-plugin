@@ -1,0 +1,28 @@
+{
+  "name": "osu! PP Calculator",
+  "short_name": "osu! PP",
+  "description": "A browser extension for osu! performance point calculation.",
+  "version": "0.1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["tabs", "activeTab"],
+  "host_permissions": [
+    "https://osu.ppy.sh/*",
+    "https://new.ppy.sh/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "osu-pp-calculator-plugin@dotremilie"
+    }
+  }
+}

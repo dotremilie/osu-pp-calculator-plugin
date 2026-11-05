@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Torus';
+  src: url('/fonts/Torus Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Torus';
+  src: url('/fonts/Torus Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Torus';
+  src: url('/fonts/Torus Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  margin: 0;
+  color: white;
+  background: #111;
+  font-family: 'Torus', sans-serif;
+}
+
+@theme {
+  --color-primary-h2: hsl(200, 50%, 45%);
+  --color-primary-l2: hsl(200, 40%, 75%);
+  --color-primary-b3: hsl(200, 10%, 25%);
+  --color-primary-b5: hsl(200, 10%, 15%);
+}
+
+.number-stepper input::-webkit-inner-spin-button,
+.number-stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.number-stepper input[type='number'] {
+  appearance: textfield;
+}
+
+.mod-toggle {
+  display: grid;
+  width: 34px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 180ms ease-out;
+}
+
+.mod-toggle:not(:disabled):hover {
+  transform: scale(1.06);
+}
+
+.mod-toggle:active {
+  transform: scale(.94);
+}
+
+.mod-toggle:focus-visible {
+  outline: 2px solid hsl(200, 100%, 70%);
+  outline-offset: 2px;
+}
+
+.mod-toggle:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.mod-toggle:disabled:hover {
+  transform: none;
+}
+
+.mod-toggle-badge {
+  position: relative;
+  display: block;
+  height: 24px;
+  aspect-ratio: 10 / 7;
+  filter: grayscale(1) brightness(.7);
+  opacity: .8;
+  transform: scale(.94);
+  transition: filter 220ms ease-out, opacity 220ms ease-out, transform 220ms ease-out;
+}
+
+.score-simulator-mods .mod-toggle {
+  width: 28px;
+  height: 20px;
+  aspect-ratio: 10 / 7;
+}
+
+.score-simulator-mods .mod-toggle-badge,
+.score-simulator-mods .mod-toggle-badge > span {
+  width: 100%;
+  height: 100%;
+}
+
+.mod-toggle:not(:disabled):hover .mod-toggle-badge,
+.mod-toggle[aria-pressed='true'] .mod-toggle-badge {
+  filter: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mod-toggle,
+  .mod-toggle-badge {
+    transition: none;
+  }
+}

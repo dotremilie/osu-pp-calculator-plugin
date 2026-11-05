@@ -1,0 +1,2391 @@
+{
+  "osu": [
+    {
+      "acronym": "EZ",
+      "name": "Easy",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HR",
+        "AC",
+        "DA"
+      ],
+      "settings": [
+        {
+          "name": "retries",
+          "type": "number",
+          "label": "Extra Lives"
+        }
+      ]
+    },
+    {
+      "acronym": "NF",
+      "name": "No Fail",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "SD",
+        "PF",
+        "AC",
+        "CN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HT",
+      "name": "Half Time",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "DC",
+      "name": "Daycore",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        }
+      ]
+    },
+    {
+      "acronym": "HR",
+      "name": "Hard Rock",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "DA",
+        "MR"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SD",
+      "name": "Sudden Death",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "PF",
+        "TP",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "fail_on_slider_tail",
+          "type": "boolean",
+          "label": "Also fail when missing a slider tail"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "PF",
+      "name": "Perfect",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "SD",
+        "AC",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "DT",
+      "name": "Double Time",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "NC",
+      "name": "Nightcore",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        }
+      ]
+    },
+    {
+      "acronym": "HD",
+      "name": "Hidden",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "TC",
+        "SI",
+        "AD",
+        "FR",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "only_fade_approach_circles",
+          "type": "boolean",
+          "label": "Only fade approach circles"
+        }
+      ]
+    },
+    {
+      "acronym": "TC",
+      "name": "Traceable",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HD",
+        "TP",
+        "SI",
+        "GR",
+        "DF",
+        "DP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "FL",
+      "name": "Flashlight",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "BL",
+        "BM"
+      ],
+      "settings": [
+        {
+          "name": "follow_delay",
+          "type": "number",
+          "label": "Follow delay"
+        },
+        {
+          "name": "size_multiplier",
+          "type": "number",
+          "label": "Flashlight size"
+        },
+        {
+          "name": "combo_based_size",
+          "type": "boolean",
+          "label": "Change size based on combo"
+        }
+      ]
+    },
+    {
+      "acronym": "BL",
+      "name": "Blinds",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "FL"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "ST",
+      "name": "Strict Tracking",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "TP",
+        "CL"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "AC",
+      "name": "Accuracy Challenge",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "minimum_accuracy",
+          "type": "number",
+          "label": "Minimum accuracy"
+        },
+        {
+          "name": "accuracy_judge_mode",
+          "type": "string",
+          "label": "Accuracy mode"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "TP",
+      "name": "Target Practice",
+      "type": "Conversion",
+      "incompatible": [
+        "SD",
+        "TC",
+        "ST",
+        "DA",
+        "RD",
+        "SO",
+        "AD",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "seed",
+          "type": "number",
+          "label": "Seed"
+        },
+        {
+          "name": "metronome",
+          "type": "boolean",
+          "label": "Metronome ticks"
+        }
+      ]
+    },
+    {
+      "acronym": "DA",
+      "name": "Difficulty Adjust",
+      "type": "Conversion",
+      "incompatible": [
+        "EZ",
+        "HR",
+        "TP"
+      ],
+      "settings": [
+        {
+          "name": "circle_size",
+          "type": "number",
+          "label": "Circle Size"
+        },
+        {
+          "name": "approach_rate",
+          "type": "number",
+          "label": "Approach Rate"
+        },
+        {
+          "name": "drain_rate",
+          "type": "number",
+          "label": "HP Drain"
+        },
+        {
+          "name": "overall_difficulty",
+          "type": "number",
+          "label": "Accuracy"
+        },
+        {
+          "name": "extended_limits",
+          "type": "boolean",
+          "label": "Extended Limits"
+        }
+      ]
+    },
+    {
+      "acronym": "CL",
+      "name": "Classic",
+      "type": "Conversion",
+      "incompatible": [
+        "ST"
+      ],
+      "settings": [
+        {
+          "name": "no_slider_head_accuracy",
+          "type": "boolean",
+          "label": "No slider head accuracy requirement"
+        },
+        {
+          "name": "classic_note_lock",
+          "type": "boolean",
+          "label": "Apply classic note lock"
+        },
+        {
+          "name": "always_play_tail_sample",
+          "type": "boolean",
+          "label": "Always play a slider's tail sample"
+        },
+        {
+          "name": "fade_hit_circle_early",
+          "type": "boolean",
+          "label": "Fade out hit circles earlier"
+        },
+        {
+          "name": "classic_health",
+          "type": "boolean",
+          "label": "Classic health"
+        }
+      ]
+    },
+    {
+      "acronym": "RD",
+      "name": "Random",
+      "type": "Conversion",
+      "incompatible": [
+        "TP"
+      ],
+      "settings": [
+        {
+          "name": "angle_sharpness",
+          "type": "number",
+          "label": "Angle sharpness"
+        },
+        {
+          "name": "seed",
+          "type": "number",
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "acronym": "MR",
+      "name": "Mirror",
+      "type": "Conversion",
+      "incompatible": [
+        "HR"
+      ],
+      "settings": [
+        {
+          "name": "reflection",
+          "type": "string",
+          "label": "Flipped axes"
+        }
+      ]
+    },
+    {
+      "acronym": "AL",
+      "name": "Alternate",
+      "type": "Conversion",
+      "incompatible": [
+        "SG",
+        "AT",
+        "CN",
+        "RX"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SG",
+      "name": "Single Tap",
+      "type": "Conversion",
+      "incompatible": [
+        "AL",
+        "AT",
+        "CN",
+        "RX"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "RX",
+      "name": "Relax",
+      "type": "Automation",
+      "incompatible": [
+        "AL",
+        "SG",
+        "AT",
+        "CN",
+        "AP",
+        "MG"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "AP",
+      "name": "Autopilot",
+      "type": "Automation",
+      "incompatible": [
+        "AT",
+        "CN",
+        "RX",
+        "SO",
+        "MG",
+        "RP",
+        "TD"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SO",
+      "name": "Spun Out",
+      "type": "Automation",
+      "incompatible": [
+        "TP",
+        "AT",
+        "CN",
+        "AP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "TR",
+      "name": "Transform",
+      "type": "Fun",
+      "incompatible": [
+        "WG",
+        "MG",
+        "RP",
+        "FR",
+        "DP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "WG",
+      "name": "Wiggle",
+      "type": "Fun",
+      "incompatible": [
+        "AT",
+        "TR",
+        "MG",
+        "RP",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "strength",
+          "type": "number",
+          "label": "Strength"
+        }
+      ]
+    },
+    {
+      "acronym": "SI",
+      "name": "Spin In",
+      "type": "Fun",
+      "incompatible": [
+        "HD",
+        "TC",
+        "GR",
+        "DF",
+        "AD",
+        "DP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "GR",
+      "name": "Grow",
+      "type": "Fun",
+      "incompatible": [
+        "TC",
+        "SI",
+        "GR",
+        "DF",
+        "AD",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "start_scale",
+          "type": "number",
+          "label": "Starting Size"
+        }
+      ]
+    },
+    {
+      "acronym": "DF",
+      "name": "Deflate",
+      "type": "Fun",
+      "incompatible": [
+        "TC",
+        "SI",
+        "GR",
+        "DF",
+        "AD",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "start_scale",
+          "type": "number",
+          "label": "Starting Size"
+        }
+      ]
+    },
+    {
+      "acronym": "WU",
+      "name": "Wind Up",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "WD",
+      "name": "Wind Down",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "BR",
+      "name": "Barrel Roll",
+      "type": "Fun",
+      "incompatible": [
+        "BU"
+      ],
+      "settings": [
+        {
+          "name": "spin_speed",
+          "type": "number",
+          "label": "Roll speed"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "label": "Direction"
+        }
+      ]
+    },
+    {
+      "acronym": "AD",
+      "name": "Approach Different",
+      "type": "Fun",
+      "incompatible": [
+        "HD",
+        "TP",
+        "SI",
+        "GR",
+        "DF",
+        "FR"
+      ],
+      "settings": [
+        {
+          "name": "scale",
+          "type": "number",
+          "label": "Initial size"
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "label": "Style"
+        }
+      ]
+    },
+    {
+      "acronym": "MU",
+      "name": "Muted",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "inverse_muting",
+          "type": "boolean",
+          "label": "Start muted"
+        },
+        {
+          "name": "enable_metronome",
+          "type": "boolean",
+          "label": "Enable metronome"
+        },
+        {
+          "name": "mute_combo_count",
+          "type": "number",
+          "label": "Final volume at combo"
+        },
+        {
+          "name": "affects_hit_sounds",
+          "type": "boolean",
+          "label": "Mute hit sounds"
+        }
+      ]
+    },
+    {
+      "acronym": "NS",
+      "name": "No Scope",
+      "type": "Fun",
+      "incompatible": [
+        "BM"
+      ],
+      "settings": [
+        {
+          "name": "hidden_combo_count",
+          "type": "number",
+          "label": "Hidden at combo"
+        }
+      ]
+    },
+    {
+      "acronym": "MG",
+      "name": "Magnetised",
+      "type": "Fun",
+      "incompatible": [
+        "AT",
+        "CN",
+        "RX",
+        "AP",
+        "TR",
+        "WG",
+        "RP",
+        "BU",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "attraction_strength",
+          "type": "number",
+          "label": "Attraction strength"
+        }
+      ]
+    },
+    {
+      "acronym": "RP",
+      "name": "Repel",
+      "type": "Fun",
+      "incompatible": [
+        "AT",
+        "CN",
+        "AP",
+        "TR",
+        "WG",
+        "MG",
+        "BU",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "repulsion_strength",
+          "type": "number",
+          "label": "Repulsion strength"
+        }
+      ]
+    },
+    {
+      "acronym": "AS",
+      "name": "Adaptive Speed",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "AT",
+        "CN",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "FR",
+      "name": "Freeze Frame",
+      "type": "Fun",
+      "incompatible": [
+        "HD",
+        "TR",
+        "AD",
+        "DP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "BU",
+      "name": "Bubbles",
+      "type": "Fun",
+      "incompatible": [
+        "BR",
+        "MG",
+        "RP"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SY",
+      "name": "Synesthesia",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "DP",
+      "name": "Depth",
+      "type": "Fun",
+      "incompatible": [
+        "HD",
+        "TC",
+        "TP",
+        "AT",
+        "TR",
+        "WG",
+        "SI",
+        "GR",
+        "DF",
+        "MG",
+        "RP",
+        "FR",
+        "DP"
+      ],
+      "settings": [
+        {
+          "name": "max_depth",
+          "type": "number",
+          "label": "Maximum depth"
+        },
+        {
+          "name": "show_approach_circles",
+          "type": "boolean",
+          "label": "Show Approach Circles"
+        }
+      ]
+    },
+    {
+      "acronym": "BM",
+      "name": "Bloom",
+      "type": "Fun",
+      "incompatible": [
+        "FL",
+        "NS",
+        "TD"
+      ],
+      "settings": [
+        {
+          "name": "max_size_combo_count",
+          "type": "number",
+          "label": "Max size at combo"
+        },
+        {
+          "name": "max_cursor_size",
+          "type": "number",
+          "label": "Final size multiplier"
+        }
+      ]
+    },
+    {
+      "acronym": "TD",
+      "name": "Touch Device",
+      "type": "System",
+      "incompatible": [
+        "AT",
+        "CN",
+        "AP",
+        "BM"
+      ],
+      "settings": []
+    }
+  ],
+  "taiko": [
+    {
+      "acronym": "EZ",
+      "name": "Easy",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HR",
+        "DA"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "NF",
+      "name": "No Fail",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "SD",
+        "PF",
+        "AC",
+        "CN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HT",
+      "name": "Half Time",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "DC",
+      "name": "Daycore",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        }
+      ]
+    },
+    {
+      "acronym": "SR",
+      "name": "Simplified Rhythm",
+      "type": "DifficultyReduction",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "one_third_conversion",
+          "type": "boolean",
+          "label": "1/3 to 1/2 conversion"
+        },
+        {
+          "name": "one_sixth_conversion",
+          "type": "boolean",
+          "label": "1/6 to 1/4 conversion"
+        },
+        {
+          "name": "one_eighth_conversion",
+          "type": "boolean",
+          "label": "1/8 to 1/4 conversion"
+        }
+      ]
+    },
+    {
+      "acronym": "HR",
+      "name": "Hard Rock",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "DA"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SD",
+      "name": "Sudden Death",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "PF",
+      "name": "Perfect",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "SD",
+        "AC",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "DT",
+      "name": "Double Time",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "NC",
+      "name": "Nightcore",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        }
+      ]
+    },
+    {
+      "acronym": "HD",
+      "name": "Hidden",
+      "type": "DifficultyIncrease",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "FL",
+      "name": "Flashlight",
+      "type": "DifficultyIncrease",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "size_multiplier",
+          "type": "number",
+          "label": "Flashlight size"
+        },
+        {
+          "name": "combo_based_size",
+          "type": "boolean",
+          "label": "Change size based on combo"
+        }
+      ]
+    },
+    {
+      "acronym": "AC",
+      "name": "Accuracy Challenge",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "minimum_accuracy",
+          "type": "number",
+          "label": "Minimum accuracy"
+        },
+        {
+          "name": "accuracy_judge_mode",
+          "type": "string",
+          "label": "Accuracy mode"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "RD",
+      "name": "Random",
+      "type": "Conversion",
+      "incompatible": [
+        "SW"
+      ],
+      "settings": [
+        {
+          "name": "seed",
+          "type": "number",
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "acronym": "DA",
+      "name": "Difficulty Adjust",
+      "type": "Conversion",
+      "incompatible": [
+        "EZ",
+        "HR"
+      ],
+      "settings": [
+        {
+          "name": "scroll_speed",
+          "type": "number",
+          "label": "Scroll Speed"
+        },
+        {
+          "name": "drain_rate",
+          "type": "number",
+          "label": "HP Drain"
+        },
+        {
+          "name": "overall_difficulty",
+          "type": "number",
+          "label": "Accuracy"
+        },
+        {
+          "name": "extended_limits",
+          "type": "boolean",
+          "label": "Extended Limits"
+        }
+      ]
+    },
+    {
+      "acronym": "CL",
+      "name": "Classic",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "SW",
+      "name": "Swap",
+      "type": "Conversion",
+      "incompatible": [
+        "RD"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SG",
+      "name": "Single Tap",
+      "type": "Conversion",
+      "incompatible": [
+        "AT",
+        "CN",
+        "RX"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "CS",
+      "name": "Constant Speed",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "RX",
+      "name": "Relax",
+      "type": "Automation",
+      "incompatible": [
+        "SG",
+        "AT",
+        "CN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "WU",
+      "name": "Wind Up",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "WD",
+      "name": "Wind Down",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "MU",
+      "name": "Muted",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "inverse_muting",
+          "type": "boolean",
+          "label": "Start muted"
+        },
+        {
+          "name": "enable_metronome",
+          "type": "boolean",
+          "label": "Enable metronome"
+        },
+        {
+          "name": "mute_combo_count",
+          "type": "number",
+          "label": "Final volume at combo"
+        },
+        {
+          "name": "affects_hit_sounds",
+          "type": "boolean",
+          "label": "Mute hit sounds"
+        }
+      ]
+    },
+    {
+      "acronym": "AS",
+      "name": "Adaptive Speed",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "AT",
+        "CN",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    }
+  ],
+  "fruits": [
+    {
+      "acronym": "EZ",
+      "name": "Easy",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HR",
+        "AC",
+        "DA"
+      ],
+      "settings": [
+        {
+          "name": "retries",
+          "type": "number",
+          "label": "Extra Lives"
+        }
+      ]
+    },
+    {
+      "acronym": "NF",
+      "name": "No Fail",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "SD",
+        "PF",
+        "AC",
+        "CN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HT",
+      "name": "Half Time",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "DC",
+      "name": "Daycore",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        }
+      ]
+    },
+    {
+      "acronym": "HR",
+      "name": "Hard Rock",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "DA"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SD",
+      "name": "Sudden Death",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "PF",
+      "name": "Perfect",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "SD",
+        "AC",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "DT",
+      "name": "Double Time",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "NC",
+      "name": "Nightcore",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        }
+      ]
+    },
+    {
+      "acronym": "HD",
+      "name": "Hidden",
+      "type": "DifficultyIncrease",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "FL",
+      "name": "Flashlight",
+      "type": "DifficultyIncrease",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "size_multiplier",
+          "type": "number",
+          "label": "Flashlight size"
+        },
+        {
+          "name": "combo_based_size",
+          "type": "boolean",
+          "label": "Change size based on combo"
+        }
+      ]
+    },
+    {
+      "acronym": "AC",
+      "name": "Accuracy Challenge",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "minimum_accuracy",
+          "type": "number",
+          "label": "Minimum accuracy"
+        },
+        {
+          "name": "accuracy_judge_mode",
+          "type": "string",
+          "label": "Accuracy mode"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "DA",
+      "name": "Difficulty Adjust",
+      "type": "Conversion",
+      "incompatible": [
+        "EZ",
+        "HR"
+      ],
+      "settings": [
+        {
+          "name": "circle_size",
+          "type": "number",
+          "label": "Circle Size"
+        },
+        {
+          "name": "approach_rate",
+          "type": "number",
+          "label": "Approach Rate"
+        },
+        {
+          "name": "hard_rock_offsets",
+          "type": "boolean",
+          "label": "Spicy Patterns"
+        },
+        {
+          "name": "drain_rate",
+          "type": "number",
+          "label": "HP Drain"
+        },
+        {
+          "name": "overall_difficulty",
+          "type": "number",
+          "label": "Accuracy"
+        },
+        {
+          "name": "extended_limits",
+          "type": "boolean",
+          "label": "Extended Limits"
+        }
+      ]
+    },
+    {
+      "acronym": "CL",
+      "name": "Classic",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "MR",
+      "name": "Mirror",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "RX",
+      "name": "Relax",
+      "type": "Automation",
+      "incompatible": [
+        "AT",
+        "CN",
+        "MF"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "WU",
+      "name": "Wind Up",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "WD",
+      "name": "Wind Down",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "FF",
+      "name": "Floating Fruits",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "MU",
+      "name": "Muted",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "inverse_muting",
+          "type": "boolean",
+          "label": "Start muted"
+        },
+        {
+          "name": "enable_metronome",
+          "type": "boolean",
+          "label": "Enable metronome"
+        },
+        {
+          "name": "mute_combo_count",
+          "type": "number",
+          "label": "Final volume at combo"
+        },
+        {
+          "name": "affects_hit_sounds",
+          "type": "boolean",
+          "label": "Mute hit sounds"
+        }
+      ]
+    },
+    {
+      "acronym": "NS",
+      "name": "No Scope",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "hidden_combo_count",
+          "type": "number",
+          "label": "Hidden at combo"
+        }
+      ]
+    },
+    {
+      "acronym": "MF",
+      "name": "Moving Fast",
+      "type": "Fun",
+      "incompatible": [
+        "AT",
+        "CN",
+        "RX"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SY",
+      "name": "Synesthesia",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": []
+    }
+  ],
+  "mania": [
+    {
+      "acronym": "EZ",
+      "name": "Easy",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HR",
+        "AC",
+        "DA"
+      ],
+      "settings": [
+        {
+          "name": "retries",
+          "type": "number",
+          "label": "Extra Lives"
+        }
+      ]
+    },
+    {
+      "acronym": "NF",
+      "name": "No Fail",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "SD",
+        "PF",
+        "AC",
+        "CN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HT",
+      "name": "Half Time",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "DC",
+      "name": "Daycore",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed decrease"
+        }
+      ]
+    },
+    {
+      "acronym": "NR",
+      "name": "No Release",
+      "type": "DifficultyReduction",
+      "incompatible": [
+        "IN",
+        "HO"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HR",
+      "name": "Hard Rock",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "DA"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "SD",
+      "name": "Sudden Death",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "PF",
+      "name": "Perfect",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "NF",
+        "SD",
+        "AC",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "require_perfect_hits",
+          "type": "boolean",
+          "label": "Require perfect hits"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "DT",
+      "name": "Double Time",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "NC",
+      "name": "Nightcore",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "speed_change",
+          "type": "number",
+          "label": "Speed increase"
+        }
+      ]
+    },
+    {
+      "acronym": "FI",
+      "name": "Fade In",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "FI",
+        "HD",
+        "CO",
+        "FL"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "HD",
+      "name": "Hidden",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "FI",
+        "CO",
+        "FL"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "CO",
+      "name": "Cover",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "FI",
+        "HD",
+        "FL"
+      ],
+      "settings": [
+        {
+          "name": "coverage",
+          "type": "number",
+          "label": "Coverage"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "label": "Direction"
+        }
+      ]
+    },
+    {
+      "acronym": "FL",
+      "name": "Flashlight",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "FI",
+        "HD",
+        "CO"
+      ],
+      "settings": [
+        {
+          "name": "size_multiplier",
+          "type": "number",
+          "label": "Flashlight size"
+        },
+        {
+          "name": "combo_based_size",
+          "type": "boolean",
+          "label": "Change size based on combo"
+        }
+      ]
+    },
+    {
+      "acronym": "AC",
+      "name": "Accuracy Challenge",
+      "type": "DifficultyIncrease",
+      "incompatible": [
+        "EZ",
+        "NF",
+        "PF",
+        "CN"
+      ],
+      "settings": [
+        {
+          "name": "minimum_accuracy",
+          "type": "number",
+          "label": "Minimum accuracy"
+        },
+        {
+          "name": "accuracy_judge_mode",
+          "type": "string",
+          "label": "Accuracy mode"
+        },
+        {
+          "name": "restart",
+          "type": "boolean",
+          "label": "Restart on fail"
+        }
+      ]
+    },
+    {
+      "acronym": "RD",
+      "name": "Random",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "seed",
+          "type": "number",
+          "label": "Seed"
+        }
+      ]
+    },
+    {
+      "acronym": "DS",
+      "name": "Dual Stages",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "MR",
+      "name": "Mirror",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "DA",
+      "name": "Difficulty Adjust",
+      "type": "Conversion",
+      "incompatible": [
+        "EZ",
+        "HR"
+      ],
+      "settings": [
+        {
+          "name": "overall_difficulty",
+          "type": "number",
+          "label": "Accuracy"
+        },
+        {
+          "name": "drain_rate",
+          "type": "number",
+          "label": "HP Drain"
+        },
+        {
+          "name": "extended_limits",
+          "type": "boolean",
+          "label": "Extended Limits"
+        }
+      ]
+    },
+    {
+      "acronym": "CL",
+      "name": "Classic",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "IN",
+      "name": "Invert",
+      "type": "Conversion",
+      "incompatible": [
+        "NR",
+        "HO"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "CS",
+      "name": "Constant Speed",
+      "type": "Conversion",
+      "incompatible": [],
+      "settings": []
+    },
+    {
+      "acronym": "HO",
+      "name": "Hold Off",
+      "type": "Conversion",
+      "incompatible": [
+        "NR",
+        "IN"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "1K",
+      "name": "One Key",
+      "type": "Conversion",
+      "incompatible": [
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "2K",
+      "name": "Two Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "3K",
+      "name": "Three Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "4K",
+      "name": "Four Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "5K",
+      "name": "Five Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "6K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "6K",
+      "name": "Six Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "7K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "7K",
+      "name": "Seven Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "8K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "8K",
+      "name": "Eight Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "9K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "9K",
+      "name": "Nine Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "10K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "10K",
+      "name": "Ten Keys",
+      "type": "Conversion",
+      "incompatible": [
+        "1K",
+        "2K",
+        "3K",
+        "4K",
+        "5K",
+        "6K",
+        "7K",
+        "8K",
+        "9K"
+      ],
+      "settings": []
+    },
+    {
+      "acronym": "WU",
+      "name": "Wind Up",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WD",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "WD",
+      "name": "Wind Down",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "WU",
+        "AS"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "final_rate",
+          "type": "number",
+          "label": "Final rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    },
+    {
+      "acronym": "MU",
+      "name": "Muted",
+      "type": "Fun",
+      "incompatible": [],
+      "settings": [
+        {
+          "name": "inverse_muting",
+          "type": "boolean",
+          "label": "Start muted"
+        },
+        {
+          "name": "enable_metronome",
+          "type": "boolean",
+          "label": "Enable metronome"
+        },
+        {
+          "name": "mute_combo_count",
+          "type": "number",
+          "label": "Final volume at combo"
+        },
+        {
+          "name": "affects_hit_sounds",
+          "type": "boolean",
+          "label": "Mute hit sounds"
+        }
+      ]
+    },
+    {
+      "acronym": "AS",
+      "name": "Adaptive Speed",
+      "type": "Fun",
+      "incompatible": [
+        "HT",
+        "DC",
+        "DT",
+        "NC",
+        "AT",
+        "CN",
+        "WU",
+        "WD"
+      ],
+      "settings": [
+        {
+          "name": "initial_rate",
+          "type": "number",
+          "label": "Initial rate"
+        },
+        {
+          "name": "adjust_pitch",
+          "type": "boolean",
+          "label": "Adjust pitch"
+        }
+      ]
+    }
+  ]
+}
