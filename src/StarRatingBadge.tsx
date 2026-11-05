@@ -1,4 +1,8 @@
+import useAnimatedValue from './useAnimatedValue'
+
 type ColorStop = readonly [rating: number, color: string]
+
+const STAR_FORMATTER = { format: (stars: number) => stars.toFixed(2) }
 
 const STAR_COLORS: readonly ColorStop[] = [
   [0, '#aaaaaa'],
@@ -47,19 +51,20 @@ function interpolateColor(stars: number, stops: readonly ColorStop[]): string {
 }
 
 function StarRatingBadge({ stars }: { stars: number }) {
-  const textColor = stars < 6.5
+  const { displayed: displayedStars } = useAnimatedValue(stars, STAR_FORMATTER)
+  const textColor = displayedStars < 6.5
     ? '#000000bf'
-    : stars < 9
+    : displayedStars < 9
       ? '#ffd966'
-      : interpolateColor(stars, HIGH_STAR_TEXT_COLORS)
+      : interpolateColor(displayedStars, HIGH_STAR_TEXT_COLORS)
 
   return (
     <span
       aria-label={`${stars.toFixed(2)} stars`}
-      className="whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold select-none"
-      style={{ backgroundColor: interpolateColor(stars, STAR_COLORS), color: textColor }}
+      className="star-rating-badge whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold select-none"
+      style={{ backgroundColor: interpolateColor(displayedStars, STAR_COLORS), color: textColor }}
     >
-      ★ {stars.toFixed(2)}
+      ★ {displayedStars.toFixed(2)}
     </span>
   )
 }

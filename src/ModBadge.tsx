@@ -12,7 +12,7 @@ const TYPE_COLORS: Record<string, { background: string; foreground: string }> = 
 
 const MODS = Object.fromEntries([
   { acronym: 'NM', name: 'No Mod', type: 'System' },
-  ...Object.values(catalog).flat(),
+  ...catalog.osu,
 ].map(({ acronym, name, type }) => [
   acronym,
   {

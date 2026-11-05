@@ -49,7 +49,78 @@ body {
   appearance: textfield;
 }
 
+.tooltip {
+  animation: tooltip-enter 140ms ease-out both;
+}
+
+@keyframes tooltip-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip { animation: none; }
+}
+
+.settings-scroll-fog {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 18px;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+
+.settings-scroll-content {
+  scrollbar-color: hsl(200 20% 45%) transparent;
+  scrollbar-width: thin;
+}
+
+.settings-section {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  min-width: 0;
+  background: var(--color-primary-b5);
+}
+
+.settings-section-leaving {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.settings-section-enter {
+  animation: settings-section-enter 300ms ease-out both;
+}
+
+.settings-section-exit {
+  animation: settings-section-exit 240ms ease-out both;
+}
+
+.settings-scroll-fog-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--color-primary-b5), transparent);
+}
+
+.settings-scroll-fog-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--color-primary-b5), transparent);
+}
+
+.settings-horizontal-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to right, var(--color-primary-b5), transparent 24px, transparent calc(100% - 24px), var(--color-primary-b5));
+  animation: settings-horizontal-fog 300ms ease-out;
+}
+
 .mod-toggle {
+  position: relative;
   display: grid;
   width: 34px;
   height: 32px;
@@ -83,6 +154,14 @@ body {
   transform: none;
 }
 
+.mod-toggle-icon-group {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
 .mod-toggle-badge {
   position: relative;
   display: block;
@@ -95,8 +174,8 @@ body {
 }
 
 .score-simulator-mods .mod-toggle {
-  width: 28px;
-  height: 20px;
+  width: 34px;
+  height: 24px;
   aspect-ratio: 10 / 7;
 }
 
@@ -113,9 +192,275 @@ body {
   transform: scale(1);
 }
 
+.mod-toggle[aria-pressed='true'] .mod-toggle-icon-group {
+  animation: mod-activate 220ms ease-out;
+}
+
+.mod-toggle-settings-dot {
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-primary-b5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mod-toggle-settings-dot-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  filter: grayscale(1) brightness(.7);
+  opacity: .8;
+  transition: filter 180ms ease-out, opacity 180ms ease-out;
+}
+
+.mod-toggle-settings-dot-colored {
+  filter: none;
+  opacity: 1;
+}
+
+.score-simulator-mods .mod-toggle.quick-mod-shake .mod-toggle-icon-group {
+  animation: quick-mod-shake 140ms ease-in-out infinite;
+}
+
+.quick-mod-popup {
+  animation: quick-mod-popup-enter 220ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.quick-mod-popup.quick-mod-popup-exit {
+  animation: quick-mod-popup-exit 180ms ease-in both;
+}
+
+.customize-mods-enter {
+  animation: customize-mods-enter 220ms ease-out both;
+}
+
+.customize-mods-exit {
+  animation: customize-mods-exit 180ms ease-in both;
+}
+
+.loading-ring {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid hsl(200 40% 75% / .3);
+  border-top-color: hsl(200 100% 75%);
+  border-radius: 50%;
+  animation: loading-spin 700ms linear infinite;
+}
+
+.loading-panel-ring {
+  width: 30px;
+  height: 30px;
+  border-width: 3px;
+}
+
+.loading-panel-exit {
+  animation: loading-panel-exit 220ms ease-in both;
+}
+
+.error-notice-enter {
+  animation: error-notice-enter 220ms ease-out both;
+}
+
+.error-notice-exit {
+  animation: error-notice-exit 180ms ease-in both;
+}
+
+.result-reveal {
+  animation: result-reveal 220ms ease-out both;
+}
+
+.pp-loss-slot {
+  transition: width 220ms ease-out, margin-left 220ms ease-out;
+}
+
+.pp-loss-exit {
+  animation: pp-loss-exit 220ms ease-in both;
+}
+
+.pp-loss-flash {
+  opacity: 0;
+  background: hsl(350 100% 75% / .22);
+  border: 1px solid hsl(350 100% 78% / .65);
+  box-shadow: 0 0 12px hsl(350 100% 70% / .45);
+  animation: pp-loss-flash 420ms ease-out;
+}
+
+.value-update {
+  animation: value-update 320ms ease-out;
+}
+
+.pp-loss-badge .value-update {
+  animation-name: pp-loss-update;
+}
+
+.star-rating-badge {
+  transition: color 180ms ease-out;
+}
+
+.grade-sprite {
+  transition: width 220ms ease-out;
+}
+
+.grade-sprite img {
+  transform-origin: center;
+}
+
+.grade-sprite-highlight {
+  animation: grade-sprite-highlight 420ms ease-out;
+}
+
+.grade-sprite-enter-fade { animation: grade-sprite-enter-fade 220ms ease-out both; }
+.grade-sprite-exit-fade { animation: grade-sprite-exit-fade 220ms ease-in both; }
+.grade-sprite-enter-up { animation: grade-sprite-enter-up 220ms ease-out both; }
+.grade-sprite-exit-up { animation: grade-sprite-exit-up 220ms ease-in both; }
+.grade-sprite-enter-down { animation: grade-sprite-enter-down 220ms ease-out both; }
+.grade-sprite-exit-down { animation: grade-sprite-exit-down 220ms ease-in both; }
+
+@keyframes mod-activate {
+  50% { transform: scale(1.12); }
+}
+
+@keyframes quick-mod-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes quick-mod-popup-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes quick-mod-popup-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(8px) scale(.96); }
+}
+
+@keyframes customize-mods-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes customize-mods-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes settings-section-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes settings-section-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading-panel-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes error-notice-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes error-notice-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes settings-horizontal-fog {
+  0%, 100% { opacity: 0; }
+  30%, 70% { opacity: 1; }
+}
+
+@keyframes result-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pp-loss-exit {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(4px); }
+}
+
+@keyframes pp-loss-flash {
+  0%, 100% { opacity: 0; }
+  25% { opacity: 1; }
+}
+
+@keyframes grade-sprite-enter-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grade-sprite-exit-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes grade-sprite-enter-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes grade-sprite-exit-up { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-6px); } }
+@keyframes grade-sprite-enter-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes grade-sprite-exit-down { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(6px); } }
+@keyframes grade-sprite-highlight {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent) brightness(1); }
+  28% { filter: drop-shadow(0 0 6px var(--grade-highlight)) brightness(1.14); }
+}
+
+@keyframes value-update {
+  0% { color: hsl(200 100% 80%); text-shadow: 0 0 12px hsl(200 100% 70% / .6); }
+  100% { color: white; text-shadow: none; }
+}
+
+@keyframes pp-loss-update {
+  0% { color: hsl(350 100% 85%); text-shadow: 0 0 12px hsl(350 100% 70% / .6); }
+  100% { color: inherit; text-shadow: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mod-toggle,
-  .mod-toggle-badge {
+  .mod-toggle-badge,
+  .mod-toggle-settings-dot-fill,
+  .settings-scroll-fog,
+  .star-rating-badge,
+  .pp-loss-slot,
+  .grade-sprite {
     transition: none;
   }
+
+  .mod-toggle-icon-group,
+  .score-simulator-mods .mod-toggle.quick-mod-shake .mod-toggle-icon-group,
+  .quick-mod-popup,
+  .customize-mods-enter,
+  .customize-mods-exit,
+  .settings-section-enter,
+  .settings-section-exit,
+  .loading-ring,
+  .loading-panel-exit,
+  .error-notice-enter,
+  .error-notice-exit,
+  .settings-horizontal-fog,
+  .result-reveal,
+  .pp-loss-exit,
+  .pp-loss-flash,
+  .grade-sprite-highlight,
+  .value-update,
+  .pp-loss-badge .value-update {
+    animation: none;
+  }
+
+  [class*='grade-sprite-enter-'],
+  [class*='grade-sprite-exit-'] {
+    animation: none;
+  }
+
+  .customize-mods-exit {
+    display: none;
+  }
+
 }

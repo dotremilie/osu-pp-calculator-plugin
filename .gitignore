@@ -1,7 +1,9 @@
 node_modules
 dist
+/release/
 *.tsbuildinfo
 *.log
 .idea
 .DS_Store
+backup/other-modes/
 
