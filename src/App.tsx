@@ -270,11 +270,11 @@ function App() {
             : 'The beatmap loaded, but PP could not be calculated right now. Please try again.'
 
   return (
-    <main className="relative flex h-[600px] w-[520px] flex-col items-center justify-start gap-2 overflow-y-auto p-3 text-center">
-      <div className="pointer-events-none absolute inset-3 z-20">
+    <main className="relative flex h-[600px] w-[520px] flex-col items-center justify-start gap-2 overflow-y-auto p-2 text-center">
+      <div className="pointer-events-none absolute inset-2 z-20">
         <LoadingPanel label={loadingLabel} visible={showLoadingPanel} className="h-full" />
       </div>
-      <div className={`absolute inset-3 z-20 ${showOverallError ? '' : 'pointer-events-none'}`}>
+      <div className={`absolute inset-2 z-20 ${showOverallError ? '' : 'pointer-events-none'}`}>
         <ErrorNotice
           visible={showOverallError}
           panel
