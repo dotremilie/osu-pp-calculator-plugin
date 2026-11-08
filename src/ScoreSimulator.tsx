@@ -927,18 +927,22 @@ const ScoreSimulator = forwardRef<ScoreSimulatorHandle, {
               <StarRatingBadge stars={result.stars} />
               <GradeSprite grade={result.grade} silver={result.silverGrade} scoreType={calculatedType} />
               <strong className="whitespace-nowrap"><AnimatedNumber value={result.accuracy * 100} formatter={accuracyFormatter} suffix="%" highlight /></strong>
-              <Tooltip content={copyStatus === 'copied' ? 'Copied score summary' : copyStatus === 'failed' ? 'Could not copy score summary' : `Copy score summary · ${simulatedPpFormatter.formatFull(result.pp)}pp`}>
-                <button
-                  type="button"
-                  aria-label={copyStatus === 'copied' ? 'Score summary copied' : 'Copy score summary'}
-                  disabled={calculatedType !== scoreType || calculating}
-                  onClick={() => void copyScoreSummary()}
-                  className="relative cursor-pointer whitespace-nowrap rounded-sm font-bold focus-visible:outline-2 focus-visible:outline-primary-h2 disabled:cursor-default"
-                >
-                  <AnimatedNumber value={result.pp} formatter={simulatedPpFormatter} suffix="pp" highlight />
-                  {copyStatus === 'copied' && <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-primary-b5 text-primary-h2">Copied</span>}
-                </button>
-              </Tooltip>
+              <span className="inline-flex items-center gap-1">
+                <strong className="whitespace-nowrap"><AnimatedNumber value={result.pp} formatter={simulatedPpFormatter} suffix="pp" highlight /></strong>
+                <Tooltip content={copyStatus === 'copied' ? 'Copied score summary' : copyStatus === 'failed' ? 'Could not copy score summary' : 'Copy score summary'}>
+                  <button
+                    type="button"
+                    aria-label={copyStatus === 'copied' ? 'Score summary copied' : 'Copy score summary'}
+                    disabled={calculatedType !== scoreType || calculating}
+                    onClick={() => void copyScoreSummary()}
+                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-sm text-primary-l2 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary-h2 disabled:cursor-default disabled:opacity-50"
+                  >
+                    {copyStatus === 'copied'
+                      ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-primary-h2"><path d="m5 12 4 4L19 6" /></svg>
+                      : <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>}
+                  </button>
+                </Tooltip>
+              </span>
               <PpLossBadge
                 visible={Math.round(result.ppLoss * 100) > 0}
                 loss={result.ppLoss}
