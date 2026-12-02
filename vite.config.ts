@@ -13,6 +13,11 @@ export default defineConfig({
         target: 'https://osu.ppy.sh',
         changeOrigin: true,
       },
+      '/assets-ppy/': {
+        target: 'https://assets.ppy.sh',
+        changeOrigin: true,
+        rewrite: path => path.replace(/^\/assets-ppy/, ''),
+      },
     },
   },
   build: {

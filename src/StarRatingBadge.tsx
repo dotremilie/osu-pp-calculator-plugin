@@ -50,19 +50,22 @@ function interpolateColor(stars: number, stops: readonly ColorStop[]): string {
   return stops[stops.length - 1][1]
 }
 
+export function getStarRatingColors(stars: number): { background: string; text: string } {
+  return {
+    background: interpolateColor(stars, STAR_COLORS),
+    text: stars < 6.5 ? '#000000bf' : stars < 9 ? '#ffd966' : interpolateColor(stars, HIGH_STAR_TEXT_COLORS),
+  }
+}
+
 function StarRatingBadge({ stars }: { stars: number }) {
   const { displayed: displayedStars } = useAnimatedValue(stars, STAR_FORMATTER)
-  const textColor = displayedStars < 6.5
-    ? '#000000bf'
-    : displayedStars < 9
-      ? '#ffd966'
-      : interpolateColor(displayedStars, HIGH_STAR_TEXT_COLORS)
+  const colors = getStarRatingColors(displayedStars)
 
   return (
     <span
       aria-label={`${stars.toFixed(2)} stars`}
       className="star-rating-badge whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold select-none"
-      style={{ backgroundColor: interpolateColor(displayedStars, STAR_COLORS), color: textColor }}
+      style={{ backgroundColor: colors.background, color: colors.text }}
     >
       ★ {displayedStars.toFixed(2)}
     </span>

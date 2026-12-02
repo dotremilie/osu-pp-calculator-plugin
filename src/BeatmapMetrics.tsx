@@ -1,27 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { BeatmapDetails } from './beatmap'
+import { bpmFormatter, countFormatter, formatBpm, formatLength } from './beatmapMetricFormatting'
 import AnimatedNumber from './AnimatedNumber'
 import MetricValue from './MetricValue'
 import Tooltip from './Tooltip'
 
-const bpmFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 })
-const countFormatter = new Intl.NumberFormat()
 const lengthFormatter = { format: (seconds: number) => formatLength(Math.ceil(seconds)) }
-
-function formatLength(seconds: number | null): string {
-  if (seconds === null) return '—'
-  const minutes = Math.floor(seconds / 60)
-  const remainder = String(seconds % 60).padStart(2, '0')
-  if (minutes < 60) return `${minutes}:${remainder}`
-  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}:${remainder}`
-}
-
-function formatBpm(bpm: BeatmapDetails['bpm']): string {
-  if (!bpm) return '—'
-  const minimum = bpmFormatter.format(bpm.minimum)
-  const maximum = bpmFormatter.format(bpm.maximum)
-  return minimum === maximum ? minimum : `${minimum}-${maximum} (mostly ${bpmFormatter.format(bpm.mostly)})`
-}
 
 function AnimatedBpm({ bpm, compact }: { bpm: NonNullable<BeatmapDetails['bpm']>; compact: boolean }) {
   if (bpmFormatter.format(bpm.minimum) === bpmFormatter.format(bpm.maximum)) {

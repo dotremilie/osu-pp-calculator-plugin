@@ -23,14 +23,19 @@ interface Sprite {
   silver: boolean
 }
 
+export function getGradeSpritePath(scoreType: ScoreType, grade: Grade, silver: boolean): string {
+  const isSilver = silver && (grade === 'SS' || grade === 'S')
+  if (scoreType === 'stable') {
+    const rank = grade === 'SS' ? (isSilver ? 'XH' : 'X') : isSilver ? 'SH' : grade
+    return `/grades/stable/legacy-ranking-${rank}@2x.png`
+  }
+  return `/grades/lazer/GradeSmall-${grade}${isSilver ? '-Silver' : ''}.svg`
+}
+
 function GradeSprite({ grade, silver, scoreType }: { grade: Grade; silver: boolean; scoreType: ScoreType }) {
   const isSilver = silver && (grade === 'SS' || grade === 'S')
-  const stableRank = grade === 'SS' ? (isSilver ? 'XH' : 'X') : isSilver ? 'SH' : grade
-  const lazerRank = `${grade}${isSilver ? '-Silver' : ''}`
   const sprite: Sprite = {
-    src: scoreType === 'stable'
-      ? `/grades/stable/legacy-ranking-${stableRank}@2x.png`
-      : `/grades/lazer/GradeSmall-${lazerRank}.svg`,
+    src: getGradeSpritePath(scoreType, grade, silver),
     alt: `${scoreType === 'stable' ? 'Stable' : 'Lazer'} ${isSilver ? 'silver ' : ''}${grade} grade`,
     scoreType,
     grade,

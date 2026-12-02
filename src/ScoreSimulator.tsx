@@ -22,6 +22,7 @@ import { createDebugError, onDebugError } from './debugErrors'
 import { saveBeatmapState } from './savedState'
 import type { InputValues, ModSettings, ScoreType, SimulatorState } from './savedState'
 import { formatScoreSummary } from './scoreSummary'
+import { getScoreImageFilename, renderScoreImage, requestBeatmapCoverAccess } from './scoreImage'
 
 type InputKey = keyof ScoreInput
 type SettingsPosition = { top: number; left: number; width: number; viewportTop: number }
@@ -79,6 +80,7 @@ const STABLE_OSU_MOD_COLUMNS = [
 const ppFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 })
 const simulatedPpFormatter = createPpFormatter(2)
 const accuracyFormatter = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const EXPORT_BUTTON_CLASS = 'inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-sm text-primary-l2 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary-h2 disabled:cursor-default disabled:opacity-50'
 function ModSymbol() {
   const iconUrl = '/icons/mods/mod-difficulty-adjust.svg'
 
@@ -221,6 +223,7 @@ const ScoreSimulator = forwardRef<ScoreSimulatorHandle, {
   const [modSettings, setModSettings] = useState<ModSettings>(() => initialState.modSettings)
   const [inputValues, setInputValues] = useState<InputValues>(() => initialState.inputValues)
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const [imageStatus, setImageStatus] = useState<'idle' | 'working' | 'downloaded' | 'downloaded-no-cover' | 'failed'>('idle')
   const [showModSettings, setShowModSettings] = useState(false)
   const [customizeButtonPhase, setCustomizeButtonPhase] = useState<'hidden' | 'visible' | 'leaving'>('hidden')
   const [settingsSlideVersion, setSettingsSlideVersion] = useState(0)
@@ -251,6 +254,11 @@ const ScoreSimulator = forwardRef<ScoreSimulatorHandle, {
     const timer = window.setTimeout(() => setCopyStatus('idle'), 1600)
     return () => window.clearTimeout(timer)
   }, [copyStatus])
+  useEffect(() => {
+    if (imageStatus === 'idle' || imageStatus === 'working') return
+    const timer = window.setTimeout(() => setImageStatus('idle'), 1600)
+    return () => window.clearTimeout(timer)
+  }, [imageStatus])
   const availableMods = getAvailableMods(lazer)
   const availableByAcronym = new Map(availableMods.map(mod => [mod.acronym, mod]))
   const preferredColumns = lazer ? LAZER_OSU_MOD_COLUMNS : STABLE_OSU_MOD_COLUMNS
@@ -273,6 +281,38 @@ const ScoreSimulator = forwardRef<ScoreSimulatorHandle, {
       setCopyStatus('copied')
     } catch {
       setCopyStatus('failed')
+    }
+  }
+  const downloadScoreImage = async () => {
+    if (!result || calculatedType !== scoreType || calculating || imageStatus === 'working') return
+    setImageStatus('working')
+    try {
+      let includeCover = false
+      if (beatmapDetails.beatmapSetId) {
+        try {
+          includeCover = await requestBeatmapCoverAccess()
+        } catch {
+          includeCover = false
+        }
+      }
+      const selectedAcronyms = selectedDefinitions.map(mod => mod.acronym)
+      const { blob, hasCover } = await renderScoreImage({
+        details: beatmapDetails, scoreType,
+        selectedMods: selectedAcronyms,
+        modSettings: lazer ? modSettings : {}, result,
+        includeCover,
+      })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = getScoreImageFilename(beatmapId, scoreType, selectedAcronyms)
+      document.body.append(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(url), 30_000)
+      setImageStatus(hasCover ? 'downloaded' : 'downloaded-no-cover')
+    } catch {
+      setImageStatus('failed')
     }
   }
   const customizableMods = lazer ? selectedDefinitions
@@ -935,11 +975,24 @@ const ScoreSimulator = forwardRef<ScoreSimulatorHandle, {
                     aria-label={copyStatus === 'copied' ? 'Score summary copied' : 'Copy score summary'}
                     disabled={calculatedType !== scoreType || calculating}
                     onClick={() => void copyScoreSummary()}
-                    className="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-sm text-primary-l2 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-primary-h2 disabled:cursor-default disabled:opacity-50"
+                    className={EXPORT_BUTTON_CLASS}
                   >
                     {copyStatus === 'copied'
                       ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-primary-h2"><path d="m5 12 4 4L19 6" /></svg>
                       : <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>}
+                  </button>
+                </Tooltip>
+                <Tooltip content={imageStatus === 'working' ? 'Creating score PNG…' : imageStatus === 'downloaded' ? 'Score PNG download started' : imageStatus === 'downloaded-no-cover' ? 'Score PNG download started (without beatmap cover)' : imageStatus === 'failed' ? 'Could not create the score PNG' : 'Download score PNG'}>
+                  <button
+                    type="button"
+                    aria-label={imageStatus === 'working' ? 'Creating score PNG' : 'Download score PNG'}
+                    disabled={calculatedType !== scoreType || calculating || imageStatus === 'working'}
+                    onClick={() => void downloadScoreImage()}
+                    className={EXPORT_BUTTON_CLASS}
+                  >
+                    {imageStatus === 'downloaded' || imageStatus === 'downloaded-no-cover'
+                      ? <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-primary-h2"><path d="m5 12 4 4L19 6" /></svg>
+                      : <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9" r="1.5" /><path d="m3 17 5-5 4 4 3-3 6 6" /></svg>}
                   </button>
                 </Tooltip>
               </span>

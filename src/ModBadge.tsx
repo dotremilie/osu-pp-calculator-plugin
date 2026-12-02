@@ -42,15 +42,19 @@ export function getModColors(mod: string) {
   return MODS[mod]?.colors ?? TYPE_COLORS.DifficultyIncrease
 }
 
+export function getModIconPath(mod: string): string | null {
+  return MODS[mod] ? `/icons/mods/${MODS[mod].icon}` : null
+}
+
 function ModBadge({ mod, name = getModName(mod), className = 'h-8' }: { mod: string; name?: string; className?: string }) {
-  const appearance = MODS[mod]
+  const iconPath = getModIconPath(mod)
   const { background, foreground } = getModColors(mod)
 
   return (
     <span role="img" aria-label={name} className={`relative inline-block aspect-[10/7] shrink-0 ${className}`}>
       <span className="absolute inset-0" style={maskStyle('/icons/mods/mod-icon.svg', background)} />
-      {appearance
-        ? <span className="absolute inset-px" style={maskStyle(`/icons/mods/${appearance.icon}`, foreground)} />
+      {iconPath
+        ? <span className="absolute inset-px" style={maskStyle(iconPath, foreground)} />
         : <span className="absolute inset-0 flex items-center justify-center text-[10px] font-black tracking-tight" style={{ color: foreground }}>{mod}</span>}
     </span>
   )
