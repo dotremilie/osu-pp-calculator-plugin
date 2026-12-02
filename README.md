@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="public/icons/logo-128.png" width="128" height="128" alt="osu! PP Calculator logo">
   <h1>osu! PP Calculator</h1>
   <p>Cross-browser Manifest V3 extension popup for osu! performance point calculation.</p>
   <p>
