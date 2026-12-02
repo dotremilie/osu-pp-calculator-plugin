@@ -2,8 +2,18 @@
   "name": "osu-pp-calculator-plugin",
   "private": true,
   "version": "0.1.0",
-  "description": "Browser extension popup for osu! performance point calculation.",
+  "description": "Cross-browser extension popup for osu! performance point calculation.",
   "type": "module",
+  "author": "dotremilie",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dotremilie/osu-pp-calculator-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dotremilie/osu-pp-calculator-plugin/issues"
+  },
+  "homepage": "https://github.com/dotremilie/osu-pp-calculator-plugin#readme",
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc -b",

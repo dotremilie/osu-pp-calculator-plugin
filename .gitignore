@@ -1,9 +1,21 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
 node_modules
 dist
+dist-ssr
 /release/
+*.local
 *.tsbuildinfo
-*.log
-.idea
-.DS_Store
-backup/other-modes/
+osu-pp-calculator-plugin-*.zip
 
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+backup/other-modes/
